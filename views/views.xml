@@ -1,34 +1,49 @@
 <odoo>
-    <record id="view_powerbi_dataset_tree" model="ir.ui.view">
-        <field name="name">power.bi.dataset.tree</field>
-        <field name="model">power.bi.dataset</field>
+    <record id="view_student_tree" model="ir.ui.view">
+        <field name="name">manage.user.student.tree</field>
+        <field name="model">manage.user.student</field>
         <field name="arch" type="xml">
-            <tree>
+            <tree string="Students">
                 <field name="name"/>
-                <field name="model_name"/>
-                <field name="active"/>
+                <field name="roll"/>
+                <field name="student_class_id"/>
+                <field name="section_id"/>
+                <field name="active_member"/>
             </tree>
         </field>
     </record>
 
-    <record id="view_powerbi_dataset_form" model="ir.ui.view">
-        <field name="name">power.bi.dataset.form</field>
-        <field name="model">power.bi.dataset</field>
+    <record id="view_student_form" model="ir.ui.view">
+        <field name="name">manage.user.student.form</field>
+        <field name="model">manage.user.student</field>
         <field name="arch" type="xml">
-            <form string="Power BI Dataset">
+            <form string="Student">
                 <sheet>
                     <group>
                         <field name="name"/>
-                        <field name="model_name"/>
-                        <field name="group_id"/>
-                        <field name="dataset_id"/>
-                        <field name="access_token" password="True"/>
+                        <field name="roll"/>
+                        <field name="student_class_id"/>
+                        <field name="section_id"/>
+                        <field name="active_member"/>
                     </group>
-                    <footer>
-                        <button name="send_to_powerbi" type="object" string="Send to Power BI" class="btn-primary"/>
-                    </footer>
                 </sheet>
             </form>
         </field>
     </record>
+
+
+    <record id="action_student_list" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">manage.user.student</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>
+                This is the student list.
+            </p>
+
+        </field>
+    </record>
+    <menuitem id="menu_student_root" name="Students"  sequence="10"/>
+    <menuitem id="menu_student_list" name="Student List" parent="menu_student_root" action="action_student_list"/>
+
 </odoo>
