@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_power_bi_dataset,access_power_bi_dataset,model_power_bi_dataset,,1,1,1,1
+access_power_bi_dashboard,access_power_bi_dashboard,model_power_bi_dashboard,,1,1,1,1
